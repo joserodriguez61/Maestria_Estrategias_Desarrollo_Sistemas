@@ -1,35 +1,4 @@
-type RequirementPageContent = {
-  href: string
-  label: string
-  summary: string
-  links?: { label: string; href: string }[]
-  requirements: { title: string; description: string; evidence?: string }[]
-}
-
-export const requirementPages: RequirementPageContent[] = [
-  {
-    href: '#/comparacion-gitlab',
-    label: '2. Comparación GitLab',
-    summary: 'GitHub Actions y GitLab CI/CD permiten automatizar las validaciones, la compilación y la publicación de TaskFlow. La comparación muestra cómo se configura cada etapa en ambas plataformas.',
-    links: [
-      { label: 'Repositorio en GitLab', href: 'https://gitlab.com/maestria-group2/maestria_estrategias_desarrollo_sistemas' },
-      { label: 'Página en GitLab Pages', href: 'https://maestria-estrategias-desarrollo-sistemas-00603f.gitlab.io/' },
-    ],
-    requirements: [
-      {
-        title: 'Configuración y disparadores',
-        description: 'El flujo de GitHub Actions vive en .github/workflows/ci-cd.yml y se inicia con un push a main mediante on.push. En GitLab CI/CD, la configuración habitual vive en .gitlab-ci.yml y usa rules para definir cuándo se ejecutan los trabajos.',
-      },
-      {
-        title: 'Validaciones y artefactos',
-        description: 'En ambas plataformas se pueden ejecutar los mismos comandos de npm para validar, probar y compilar TaskFlow. GitHub Actions guarda los resultados con la acción upload-artifact. GitLab CI/CD declara los archivos que debe guardar con artifacts:paths.',
-      },
-      {
-        title: 'Publicación',
-        description: 'El flujo de GitHub publica la compilación mediante la acción deploy-pages. En GitLab CI/CD, un trabajo de Pages puede publicar el directorio dist/ generado por Vite mediante pages.publish.',
-      },
-    ],
-  },
+export const requirementPages = [
   {
     href: '#/niveles-cicd',
     label: '3. Niveles de CI/CD',

@@ -6,18 +6,6 @@ export function RequirementPage({ page }: { page: (typeof requirementPages)[numb
       <h1 className="text-4xl font-bold tracking-tight text-ink-950 sm:text-5xl">{page.label}</h1>
       <p className="mt-4 max-w-3xl leading-relaxed text-ink-700">{page.summary}</p>
 
-      {page.links && (
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-          {page.links.map(({ label, href }) => (
-            <li key={href}>
-              <a href={href} className="font-semibold text-accent-800 underline underline-offset-4 hover:text-accent-900">
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-
       <ol className="mt-8 list-decimal space-y-4 pl-5 marker:font-semibold marker:text-accent-800">
         {page.requirements.map(({ title, description, evidence }) => (
           <li key={title} className="rounded-2xl border border-ink-200 bg-white p-5 sm:p-6">
